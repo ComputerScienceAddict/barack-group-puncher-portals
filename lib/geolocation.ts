@@ -48,17 +48,7 @@ async function requestLocationAccess() {
     throw new Error("This browser does not support geolocation.");
   }
 
-  if (navigator.permissions?.query) {
-    try {
-      const status = await navigator.permissions.query({ name: "geolocation" });
-      if (status.state === "denied") {
-        throw Object.assign(new Error("Location is blocked for this site."), { code: 1 });
-      }
-    } catch {
-      // Permissions API unavailable or blocked — fall through to getCurrentPosition.
-    }
-  }
-
+  // Always call getCurrentPosition — it re-shows the prompt when permission is still "prompt".
   await getCurrentPositionPromise(PROMPT_OPTIONS);
 }
 
